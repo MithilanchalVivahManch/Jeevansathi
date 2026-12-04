@@ -285,7 +285,13 @@ function searchProfiles(event){
   const job=document.getElementById("job").value;
   const gotra=document.getElementById("gotra").value;
   const district=document.getElementById("district").value;
-  const message=Namaste, Maithil Kutmaiti par mujhe vivah parichay khojna hai.\nLooking for: ${looking}\nAge: ${from || "Any"} to ${to || "Any"}\nCommunity: ${caste || "Any"}\nOccupation: ${job || "Any"}\nGotra: ${gotra || "Not specified"}\nDistrict: ${district || "Any"};
+  const message = Namaste, Maithil Kutmaiti par mujhe vivah parichay khojna hai.
+Looking for: ${looking}
+Age: ${from || "Any"} to ${to || "Any"}
+Community: ${caste || "Any"}
+Occupation: ${job || "Any"}
+Gotra: ${gotra || "Not specified"}
+District: ${district || "Any"};
   document.getElementById("searchResult").innerText="अभी ऑनलाइन बायोडाटा डेटाबेस जोड़ा जाना बाकी है। अपनी खोज WhatsApp पर भेजें।";
   window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
 }
