@@ -1,358 +1,333 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4b1024">
-<title>मैथिल कुटमैती | Maithil Kutmaiti</title>
-<meta name="description" content="मैथिल समाज के लिए एक आधुनिक वैवाहिक परिचय मंच। प्रयास हमर, कुटमैती अहाँक।">
-
+<title>मैथिल कुटमैती | प्रयास हमर, कुटमैती अहाँक</title>
+<meta name="description" content="मैथिल समाजक वैवाहिक मंच - मैथिल कुटमैती">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root {
   --maroon:#4b1024;
-  --deep:#310b19;
-  --gold:#d7b46a;
-  --cream:#fff8e9;
-  --text:#3b2630;
+  --deep:#2a0b17;
+  --gold:#d6b36a;
+  --cream:#f5e8d0;
+  --white:#fffaf1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  background:#fffaf1;color:var(--text);
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Devanagari',sans-serif;background:#fffaf5;color:#321522}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--deep);color:var(--cream);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:50}
+.topbar{max-width:1200px;margin:auto;padding:12px 5%;display:flex;align-items:center;gap:13px}
+.logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--cream)}
+.brand{flex:1}
+.brand h1{font-size:22px;color:var(--gold)}
+.brand p{font-size:12px;color:var(--cream)}
+.login{background:var(--gold);color:var(--deep);padding:9px 15px;border-radius:7px;font-weight:800}
+nav{max-width:1200px;margin:auto;padding:0 5% 12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:700;color:var(--cream)}
+nav a:hover{color:var(--gold)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 12px;border-radius:6px}
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(42,11,23,.96),rgba(42,11,23,.68)),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;color:var(--cream);padding:65px 7%}
+.hero-content{max-width:720px}
+.hero h2{font-size:clamp(32px,5vw,54px);color:var(--gold);margin-bottom:12px}
+.hero h3{font-size:clamp(23px,3vw,34px);margin-bottom:15px}
+.hero p{line-height:1.9;max-width:650px}
+.tagline{color:var(--gold);font-weight:800;margin:15px 0 25px}
+.btn{display:inline-block;background:var(--maroon);border:1px solid var(--gold);color:var(--cream);padding:12px 20px;border-radius:8px;font-weight:800;margin:5px}
+.btn:hover{background:var(--gold);color:var(--deep)}
+.section{padding:55px 5%;max-width:1200px;margin:auto}
+.section-title{text-align:center;color:var(--maroon);font-size:29px;margin-bottom:10px}
+.section-sub{text-align:center;color:#795765;margin-bottom:28px}
+.dark-section{background:var(--deep);color:var(--cream);max-width:none}
+.dark-section .section-title{color:var(--gold)}
+.dark-section .section-sub{color:var(--cream)}
+.filters,.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c8a96a;border-radius:7px;background:#fffdf8;color:#321522;font:inherit}
+.search-btn{grid-column:1/-1;background:var(--gold);color:var(--deep);border:0;border-radius:8px;padding:13px;font-weight:800;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.profile-card,.plan,.service,.group-card{background:#fffaf1;border:1px solid var(--gold);border-radius:12px;padding:20px;box-shadow:0 5px 18px #35101e12}
+.profile-card{text-align:center}
+.lock-photo{height:150px;background:#e6d8c9;border-radius:9px;display:grid;place-items:center;color:var(--maroon);font-size:30px;margin-bottom:14px;position:relative}
+.lock-photo span{position:absolute;bottom:12px;background:var(--deep);color:var(--gold);font-size:11px;padding:6px 10px;border-radius:5px}
+
+.profile-card h3{color:var(--maroon);margin:7px}
+.profile-card p{font-size:13px;line-height:1.8}
+.locked{display:inline-block;background:#f0e2c7;color:#6b4815;padding:5px 10px;border-radius:20px;font-size:12px;margin:10px}
+.plan{text-align:center}
+.plan h3{color:var(--maroon);font-size:21px}
+.price{font-size:30px;color:var(--maroon);font-weight:800;margin:12px}
+.plan p{margin:7px}
+.plan .btn{width:100%;margin-top:14px}
+.service{text-align:center}
+.service i{font-size:30px;color:var(--maroon);margin-bottom:12px}
+.service h3{color:var(--maroon);margin-bottom:8px}
+.group-card h3{color:var(--maroon);margin-bottom:8px}
+.free{color:#24733d;font-weight:800}
+.about-box{background:var(--deep);color:var(--cream);padding:30px;border:1px solid var(--gold);border-radius:12px;line-height:2;text-align:center}
+.about-box h3{color:var(--gold);margin:15px}
+.socials{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:20px 0}
+.socials a{font-size:30px;color:var(--gold);background:#4b1024;padding:12px 17px;border:1px solid var(--gold);border-radius:10px}
+.socials a:hover{background:var(--gold);color:var(--deep)}
+footer{background:var(--deep);color:var(--cream);border-top:2px solid var(--gold);padding:35px 5%}
+.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+footer h3{color:var(--gold);margin-bottom:12px}
+footer p,footer a{font-size:13px;line-height:2}
+footer .socials{justify-content:flex-start}
+.copyright{text-align:center;border-top:1px solid #76543c;margin-top:25px;padding-top:18px;font-size:12px}
+.biodata-wrap{max-width:850px;margin:auto;background:#fffaf1;border:1px solid var(--gold);padding:22px;border-radius:12px}
+.biodata-wrap h3{color:var(--maroon);margin:18px 0 12px}
+.form-grid{grid-template-columns:repeat(2,1fr)}
+.full{grid-column:1/-1}
+.photo-preview{width:110px;height:130px;object-fit:cover;border:1px solid var(--gold);display:none;margin-top:10px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.form-actions button{flex:1}
+.notice{background:#fff1d5;padding:12px;border-left:4px solid var(--gold);font-size:13px;line-height:1.7;margin-top:15px}
+@media(max-width:800px){
+ nav{display:none;flex-direction:column;align-items:flex-start;padding:10px 5% 18px}
+ nav.show{display:flex}
+ .menu-btn{display:block}
+ .topbar{flex-wrap:wrap}
+ .filters{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .footer-inner{grid-template-columns:1fr 1fr}
 }
-header{
-  background:var(--deep);color:white;
-  padding:15px 6%;display:flex;
-  justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;
-  border-bottom:3px solid var(--gold);
+@media(max-width:520px){
+ .brand h1{font-size:18px}
+ .logo{width:48px;height:48px}
+ .login{font-size:12px;padding:8px}
+ .hero{min-height:400px;padding:45px 6%}
+ .filters,.cards,.form-grid,.footer-inner{grid-template-columns:1fr}
+ .section{padding:42px 5%}
+ .section-title{font-size:24px}
 }
-.brand{font-size:23px;font-weight:bold;color:var(--gold)}
-.tagline{font-size:12px;color:#f8e9c9;margin-top:5px}
-select,button,input{
-  font:inherit;
+@media print{
+ header,footer,.no-print,.section-title,.section-sub{display:none!important}
+ body{background:white}
+ .section{padding:0}
+ .biodata-wrap{border:2px solid #9a7131;box-shadow:none}
 }
-.language{
-  padding:9px;border-radius:7px;border:1px solid var(--gold);
-  background:#fff;color:var(--maroon);
-}
-.hero{
-  text-align:center;padding:65px 18px 55px;
-  background:linear-gradient(135deg,#4b1024,#762d43);
-  color:white;
-}
-.hero h1{font-size:34px;color:var(--gold);margin-bottom:13px}
-.hero p{font-size:17px;line-height:1.8}
-.hero .tag{font-size:21px;font-weight:bold;margin-top:15px}
-.btn{
-  display:inline-block;padding:12px 20px;
-  border-radius:7px;text-decoration:none;
-  font-weight:bold;margin:8px 5px;cursor:pointer;
-  border:1px solid var(--gold);
-}
-.btn-gold{background:var(--gold);color:#32101c}
-.btn-outline{background:transparent;color:white}
-.section{padding:40px 6%;max-width:1100px;margin:auto}
-.section-title{
-  text-align:center;color:var(--maroon);
-  font-size:26px;margin-bottom:25px;
-}
-.search-box{
-  background:white;border:1px solid #ead9b5;
-  border-radius:14px;padding:22px;
-  box-shadow:0 5px 20px #4b102410;
-}
-.form-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-.field label{display:block;font-weight:bold;margin-bottom:7px}
-.field input,.field select{
-  width:100%;padding:12px;border:1px solid #d9c9c0;
-  border-radius:7px;background:white;
-}
-.search-button{
-  display:block;margin:22px auto 0;
-  background:var(--maroon);color:white;
-  border:0;padding:13px 35px;border-radius:7px;
-  font-weight:bold;cursor:pointer;
-}
-.cards{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.card{
-  background:white;padding:23px;border-radius:12px;
-  border:1px solid #ead9b5;text-align:center;
-}
-.card h3{color:var(--maroon);margin-bottom:10px}
-.card p{line-height:1.7;font-size:14px}
-.card .symbol{font-size:35px;margin-bottom:12px}
-.notice{
-  text-align:center;background:#fff2d8;
-  border:1px solid #e8d09b;padding:22px;
-  border-radius:10px;line-height:1.8;
-}
-.steps{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;text-align:center;
-}
-.step{
-  padding:20px;background:white;border-radius:10px;
-  border:1px solid #ead9b5;
-}
-.step strong{color:var(--maroon);display:block;margin-bottom:8px}
-footer{
-  background:var(--deep);color:#fff;
-  padding:30px 6%;text-align:center;line-height:2;
-  border-top:3px solid var(--gold);
-}
-footer a{color:var(--gold);text-decoration:none;margin:0 8px}
-@media(max-width:700px){
-  .form-grid,.cards,.steps{grid-template-columns:1fr}
-  .hero h1{font-size:27px}
-  .section{padding:30px 5%}
-  header{justify-content:center;text-align:center}
-}
- .brand-wrap{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.site-logo{
-  width:75px;
-  height:75px;
-  object-fit:contain;
-} 
 </style>
 </head>
-
 <body>
 
 <header>
-  <div>
-    <div class="brand-wrap">
-  <img src="logo.jpg" class="site-logo" alt="मैथिल कुटमैती">
-  <div>
-    <div class="brand">मैथिल कुटमैती</div>
-    <div class="tagline">प्रयास हमर, कुटमैती अहाँक</div>
+ <div class="topbar">
+  <img class="logo" src="logo.jpg" alt="मैथिल कुटमैती Logo" onerror="this.style.display='none'">
+  <div class="brand">
+   <h1>मैथिल कुटमैती</h1>
+   <p>प्रयास हमर, कुटमैती अहाँक</p>
   </div>
-</div>
-    <div class="tagline">प्रयास हमर, कुटमैती अहाँक</div>
-  </div>
-  <select class="language" id="language" onchange="changeLanguage()">
-    <option value="hi">हिंदी</option>
-    <option value="en">English</option>
-    <option value="mai">मैथिली</option>
-  </select>
+  <a class="login" href="#membership">Login / Register</a>
+  <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('show')"><i class="fa-solid fa-bars"></i> Menu</button>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#search">खोजें</a>
+  <a href="#biodata">बायोडाटा भेजें</a>
+  <a href="#membership">Membership</a>
+  <a href="#groups">WhatsApp Groups</a>
+  <a href="#services">हमारी सेवाएँ</a>
+  <a href="#about">हमारे बारे में</a>
+  <a href="#contact">संपर्क करें</a>
+ </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="home">
+ <div class="hero-content">
 
-<h1 id="heroTitle">अपन जीवनसाथी के खोज करू</h1>
-  <p id="heroText">मैथिल समाज के वर-वधू के लेल एकटा आत्मीय वैवाहिक परिचय मंच</p>
-  <div class="tag">प्रयास हमर, कुटमैती अहाँक</div>
-  <br>
-  <a href="#search" class="btn btn-gold" id="searchBtn">परिचय खोजें</a>
-  <a href="#contact" class="btn btn-outline" id="contactBtn">संपर्क करें</a>
+<h2>मैथिल कुटमैती</h2>
+  <h3>अपन जीवनसाथी खोजू</h3>
+  <p>मैथिल समाजक योग्य वर-वधू आ परिवार सभकेँ जोड़बाक एकटा विशेष वैवाहिक मंच।</p>
+  <div class="tagline">प्रयास हमर, कुटमैती अहाँक</div>
+  <a class="btn" href="#grooms"><i class="fa-solid fa-user-tie"></i> वर खोजें</a>
+  <a class="btn" href="#brides"><i class="fa-solid fa-user"></i> वधू खोजें</a>
+ </div>
 </section>
 
 <section class="section" id="search">
-  <h2 class="section-title" id="searchTitle">वैवाहिक परिचय खोजें</h2>
-  <div class="search-box">
-    <form onsubmit="searchProfiles(event)">
-      <div class="form-grid">
-        <div class="field">
-          <label id="lookingLabel">किसके लिए खोज रहे हैं?</label>
-          <select id="looking">
-            <option value="वर">वर (Groom)</option>
-            <option value="कन्या">कन्या (Bride)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label id="ageLabel">उम्र</label>
-          <div style="display:flex;gap:8px">
-            <input type="number" id="ageFrom" placeholder="न्यूनतम" min="18">
-            <input type="number" id="ageTo" placeholder="अधिकतम" min="18">
-          </div>
-        </div>
-        <div class="field">
-          <label id="casteLabel">जाति / समुदाय</label>
-          <select id="caste">
-            <option value="">सभी</option>
-            <option>ब्राह्मण</option>
-            <option>भूमिहार</option>
-            <option>कायस्थ</option>
-            <option>राजपूत</option>
-            <option>यादव</option>
-            <option>पासवान</option>
-            <option>अन्य</option>
-          </select>
-        </div>
-        <div class="field">
-          <label id="jobLabel">पेशा</label>
-          <select id="job">
-            <option value="">सभी</option>
-            <option>सरकारी नौकरी</option>
-            <option>प्राइवेट नौकरी</option>
-            <option>व्यवसाय</option>
-            <option>स्वरोजगार</option>
-            <option>अन्य</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>गोत्र</label>
-          <input type="text" id="gotra" placeholder="गोत्र लिखें">
-        </div>
-        <div class="field">
-          <label>जिला</label>
-          <input type="text" id="district" placeholder="जिला लिखें">
-        </div>
-      </div>
-      <button type="submit" class="search-button" id="searchSubmit">परिचय खोजें</button>
-    </form>
-  </div>
-  <p id="searchResult" style="text-align:center;margin-top:15px"></p>
+ <h2 class="section-title">अपन जीवनसाथी खोजू</h2>
+ <p class="section-sub">अपन पसंद अनुसार प्रोफाइल खोजू</p>
+ <div class="filters">
+  <div class="field"><label>रिश्ता</label><select><option>चुनें</option><option>वर</option><option>वधू</option></select></div>
+  <div class="field"><label>न्यूनतम उम्र</label><input type="number" placeholder="जैसे 22"></div>
+  <div class="field"><label>अधिकतम उम्र</label><input type="number" placeholder="जैसे 30"></div>
+  <div class="field"><label>जाति / समुदाय</label><select><option>सभी</option><option>मैथिल ब्राह्मण</option><option>भूमिहार</option><option>कायस्थ</option><option>राजपूत</option><option>यादव</option><option>अन्य</option></select></div>
+  <div class="field"><label>गोत्र</label><input placeholder="गोत्र लिखें"></div>
+  <div class="field"><label>पेशा</label><input placeholder="पेशा चुनें"></div>
+  <div class="field"><label>वैवाहिक स्थिति</label><select><option>सभी</option><option>अविवाहित</option><option>तलाकशुदा</option><option>विधवा / विधुर</option></select></div>
+  <button class="search-btn" onclick="alert('प्रोफाइल सर्च Backend जोड़ने के बाद सक्रिय होगा।')"><i class="fa-solid fa-magnifying-glass"></i> प्रोफाइल खोजें</button>
+ </div>
 </section>
 
-<section class="section">
-  <h2 class="section-title" id="servicesTitle">हमारी सुविधाएँ</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="symbol">👨‍💼</div>
-      <h3 id="groomTitle">वर परिचय</h3>
-      <p id="groomText">योग्य वर के वैवाहिक परिचय की सुविधा।</p>
-    </div>
-    <div class="card">
-      <div class="symbol">👩‍💼</div>
-      <h3 id="brideTitle">कन्या परिचय</h3>
-      <p id="brideText">योग्य कन्या के वैवाहिक परिचय की सुविधा।</p>
-    </div>
-    <div class="card">
-      <div class="symbol">🤝</div>
-      <h3 id="familyTitle">परिवार से संपर्क</h3>
-      <p id="familyText">परिचय के माध्यम से परिवारों को जोड़ने का प्रयास।</p>
-    </div>
-  </div>
+<section class="section dark-section" id="grooms">
+ <h2 class="section-title">नवीनतम वर परिचय</h2>
+ <p class="section-sub">योग्य वर सभक परिचय</p>
+ <div class="cards">
+  <div class="profile-card"><div class="lock-photo"><i class="fa-solid fa-user-lock"></i><span>Premium Member Can Open</span></div><h3>वर परिचय</h3><p>उम्र: —<br>गोत्र: —<br>जिला: —<br>पेशा: —<br>मोबाइल: XXXXXXXXXX</p><span class="locked">🔒 Locked Profile</span><br><button class="btn" onclick="alert('Profile details backend से उपलब्ध होंगे।')">View Profile</button></div>
+  <div class="profile-card"><div class="lock-photo"><i class="fa-solid fa-user-lock"></i><span>Premium Member Can Open</span></div><h3>वर परिचय</h3><p>उम्र: —<br>गोत्र: —<br>जिला: —<br>पेशा: —<br>मोबाइल: XXXXXXXXXX</p><span class="locked">🔒 Locked Profile</span><br><button class="btn" onclick="alert('Profile details backend से उपलब्ध होंगे।')">View Profile</button></div>
+  <div class="profile-card"><div class="lock-photo"><i class="fa-solid fa-user-lock"></i><span>Premium Member Can Open</span></div><h3>वर परिचय</h3><p>उम्र: —<br>गोत्र: —<br>जिला: —<br>पेशा: —<br>मोबाइल: XXXXXXXXXX</p><span class="locked">🔒 Locked Profile</span><br><button class="btn" onclick="alert('Profile details backend से उपलब्ध होंगे।')">View Profile</button></div>
+ </div>
 </section>
 
-<section class="section">
-  <h2 class="section-title" id="processTitle">कैसे जुड़ें?</h2>
-  <div class="steps">
-    <div class="step"><strong>01. परिचय भेजें</strong>अपना वैवाहिक परिचय साझा करें।</div>
-    <div class="step"><strong>02. सत्यापन</strong>परिचय की जाँच के बाद प्रकाशित किया जाएगा।</div>
-    <div class="step"><strong>03. संपर्क करें</strong>पसंद आने पर परिवार से संपर्क करें।</div>
-  </div>
+<section class="section" id="brides">
+ <h2 class="section-title">नवीनतम वधू परिचय</h2>
+ <p class="section-sub">योग्य वधू सभक परिचय</p>
+ <div class="cards">
+  <div class="profile-card"><div class="lock-photo"><i class="fa-solid fa-user-lock"></i><span>Premium Member Can Open</span></div><h3>वधू परिचय</h3><p>उम्र: —<br>गोत्र: —<br>जिला: —<br>पेशा: —<br>मोबाइल: XXXXXXXXXX</p><span class="locked">🔒 Locked Profile</span><br><button class="btn" onclick="alert('Profile details backend से उपलब्ध होंगे।')">View Profile</button></div>
+  <div class="profile-card"><div class="lock-photo"><i class="fa-solid fa-user-lock"></i><span>Premium Member Can Open</span></div><h3>वधू परिचय</h3><p>उम्र: —<br>गोत्र: —<br>जिला: —<br>पेशा: —<br>मोबाइल: XXXXXXXXXX</p><span class="locked">🔒 Locked Profile</span><br><button class="btn" onclick="alert('Profile details backend से उपलब्ध होंगे।')">View Profile</button></div>
+
+<div class="profile-card"><div class="lock-photo"><i class="fa-solid fa-user-lock"></i><span>Premium Member Can Open</span></div><h3>वधू परिचय</h3><p>उम्र: —<br>गोत्र: —<br>जिला: —<br>पेशा: —<br>मोबाइल: XXXXXXXXXX</p><span class="locked">🔒 Locked Profile</span><br><button class="btn" onclick="alert('Profile details backend से उपलब्ध होंगे।')">View Profile</button></div>
+ </div>
 </section>
 
-<section class="section">
-  <div class="notice">
-    <h2 style="color:#4b1024;margin-bottom:10px">अपन परिचय भेजू</h2>
-    <p>अहाँ अपन वैवाहिक परिचय हमरा WhatsApp पर भेजि सकैत छी।</p>
-    <a class="btn btn-gold" id="submitBio" href="https://wa.me/?text=Namaste%2C%20I%20want%20to%20submit%20my%20matrimonial%20biodata." target="_blank">बायोडाटा भेजें</a>
-  </div>
+<section class="section dark-section" id="membership">
+ <h2 class="section-title">Premium Membership Plans</h2>
+ <p class="section-sub">अपन जरूरत अनुसार सदस्यता चुनू</p>
+ <div class="cards">
+  <div class="plan"><h3>1 महीना</h3><div class="price">₹99</div><p>10 Profile Unlocks</p><button class="btn" onclick="alert('Payment सुविधा जल्द जोड़ी जाएगी।')">Choose Plan</button></div>
+  <div class="plan"><h3>3 महीना</h3><div class="price">₹249</div><p>30 Profile Unlocks</p><button class="btn" onclick="alert('Payment सुविधा जल्द जोड़ी जाएगी।')">Choose Plan</button></div>
+  <div class="plan"><h3>6 महीना</h3><div class="price">₹449</div><p>60 Profile Unlocks</p><button class="btn" onclick="alert('Payment सुविधा जल्द जोड़ी जाएगी।')">Choose Plan</button></div>
+  <div class="plan"><h3>1 साल</h3><div class="price">₹799</div><p>120 Profile Unlocks</p><button class="btn" onclick="alert('Payment सुविधा जल्द जोड़ी जाएगी।')">Choose Plan</button></div>
+ </div>
+ <p style="text-align:center;margin-top:20px">Free Membership भी उपलब्ध। पहले से Unlock की गई Profile दोबारा देखने पर अतिरिक्त Unlock नहीं लगेगा।</p>
+</section>
+
+<section class="section" id="groups">
+ <h2 class="section-title">हमर WhatsApp Groups</h2>
+ <p class="section-sub">मैथिल परिवार सभसँ जुड़ू</p>
+ <div class="cards">
+  <div class="group-card"><h3>मैथिल कुटमैती Group 01</h3><p>वैवाहिक परिचय आ जानकारी लेल।</p><a class="btn" href="#" onclick="alert('Group link अभी जोड़ा नहीं गया है।');return false">Join Group</a></div>
+  <div class="group-card"><h3>मैथिल कुटमैती Group 02</h3><p>मैथिल परिवार सभक संपर्क मंच।</p><a class="btn" href="#" onclick="alert('Group link अभी जोड़ा नहीं गया है।');return false">Join Group</a></div>
+  <div class="group-card"><h3>मैथिल कुटमैती Group 03</h3><p>वर-वधू परिचय साझा करबाक लेल।</p><a class="btn" href="#" onclick="alert('Group link अभी जोड़ा नहीं गया है।');return false">Join Group</a></div>
+  <div class="group-card"><h3>मैथिल कुटमैती Group 04</h3><p>मैथिल समाजक एकटा साझा मंच।</p><a class="btn" href="#" onclick="alert('Group link अभी जोड़ा नहीं गया है।');return false">Join Group</a></div>
+  <div class="group-card"><h3>मैथिल कुटमैती Group 05</h3><p>वैवाहिक जानकारी आ परिचय।</p><a class="btn" href="#" onclick="alert('Group link अभी जोड़ा नहीं गया है।');return false">Join Group</a></div>
+  <div class="group-card"><h3>Official WhatsApp Channel</h3><p>मैथिल कुटमैतीक आधिकारिक चैनल।</p><p class="free">FREE – निःशुल्क</p><a class="btn" href="#" onclick="alert('Channel link अभी जोड़ा नहीं गया है।');return false">Follow Channel</a></div>
+ </div>
+</section>
+
+<section class="section dark-section" id="services">
+ <h2 class="section-title">हमारी सेवाएँ</h2>
+ <p class="section-sub">मैथिल समाजक लेल विशेष सुविधा</p>
+ <div class="cards">
+  <div class="service"><i class="fa-solid fa-user-tie"></i><h3>वर परिचय</h3><p>योग्य वर सभक परिचय।</p></div>
+  <div class="service"><i class="fa-solid fa-user"></i><h3>वधू परिचय</h3><p>योग्य वधू सभक परिचय।</p></div>
+  <div class="service"><i class="fa-solid fa-file-pdf"></i><h3>बायोडाटा सेवा</h3><p>अपन बायोडाटा बनाउ।</p></div>
+  <div class="service"><i class="fa-solid fa-crown"></i><h3>Premium सुविधा</h3><p>सदस्यता द्वारा प्रोफाइल Unlock।</p></div>
+  <div class="service"><i class="fa-brands fa-whatsapp"></i><h3>WhatsApp Groups</h3><p>मैथिल परिवार सभसँ जुड़ू।</p></div>
+  <div class="service"><i class="fa-solid fa-bullhorn"></i><h3>WhatsApp Channel</h3><p class="free">FREE</p></div>
+ </div>
+</section>
+
+<section class="section" id="biodata">
+ <h2 class="section-title">अपन बायोडाटा बनाउ</h2>
+ <p class="section-sub">जानकारी भरू आ अपन बायोडाटा PDF बनाउ</p>
+ <div class="biodata-wrap">
+  <form id="bioForm">
+   <h3>व्यक्तिगत जानकारी</h3>
+   <div class="form-grid">
+    <div class="field"><label>रिश्ता</label><select id="gender"><option>वर</option><option>वधू</option></select></div>
+    <div class="field"><label>पूरा नाम</label><input id="name" required placeholder="अपन नाम लिखू"></div>
+    <div class="field"><label>जन्म तिथि</label><input id="dob" type="date"></div>
+    <div class="field"><label>कद</label><input id="height" placeholder="जैसे 5 फीट 7 इंच"></div>
+    <div class="field"><label>गोत्र</label><input id="gotra" placeholder="गोत्र"></div>
+    <div class="field"><label>जाति / समुदाय</label><input id="caste" placeholder="जाति / समुदाय"></div>
+    <div class="field"><label>शिक्षा</label><input id="education" placeholder="शिक्षा"></div>
+    <div class="field"><label>पेशा</label><input id="profession" placeholder="पेशा"></div>
+   </div>
+   <h3>पारिवारिक एवं संपर्क जानकारी</h3>
+   <div class="form-grid">
+    <div class="field"><label>पिताक नाम</label><input id="father" placeholder="पिता का नाम"></div>
+    <div class="field"><label>जिला</label><input id="district" placeholder="जिला"></div>
+    <div class="field"><label>पता</label><input id="address" placeholder="पता"></div>
+    <div class="field"><label>मोबाइल नंबर</label><input id="mobile" type="tel" placeholder="मोबाइल नंबर"></div>
+    <div class="field full"><label>फोटो अपलोड करू (JPG / PNG)</label><input id="photo" type="file" accept="image/png,image/jpeg"><img id="photoPreview" class="photo-preview" alt="Photo Preview"></div>
+   </div>
+   <div class="form-actions no-print">
+    <button class="btn" type="button" onclick="makePDF()">PDF बनाउ / Download</button>
+    <button class="btn" type="button" onclick="sendWhatsApp()">WhatsApp पर भेजें</button>
+   </div>
+   <div class="notice no-print">PDF बनला पर Print विकल्प में “Save as PDF” चुनू। WhatsApp पर भेजने के लिए PDF और फोटो खुद Attach करके Send दबाना होगा। अभी यह फॉर्म वेबसाइट पर डेटा सेव नहीं करता; Admin Submission सुविधा Backend जुड़ने के बाद आएगी।</div>
+  </form>
+ </div>
+</section>
+
+<section class="section dark-section" id="about">
+ <h2 class="section-title">हमारे बारे में</h2>
+ <div class="about-box">
+  <h3>मैथिल कुटमैती</h3>
+  <p>मैथिल कुटमैती मैथिल समाजक लेल एकटा विशेष वैवाहिक मंच अछि, जतय योग्य वर-वधू आ परिवार सभ एक-दोसर सँ जुड़ि अपन जीवनसाथी खोजि सकैत छथि।</p>
+  <h3>हमर उद्देश्य</h3>
+  <p>मैथिल समाजक परिवार सभकेँ वैवाहिक परिचय उपलब्ध करेनाइ आ विवाह संबंधी जानकारी एकटा मंच पर जोड़नाइ।</p>
+  <h3>प्रयास हमर, कुटमैती अहाँक</h3>
+ </div>
 </section>
 
 <section class="section" id="contact">
-  <h2 class="section-title" id="contactTitle">हमसे जुड़ें</h2>
-  <div class="notice">
-    <p>मैथिल कुटमैती के WhatsApp समुदाय से जुड़ें।</p>
-    <a class="btn btn-gold" id="joinGroup" href="YOUR_WHATSAPP_GROUP_LINK" target="_blank">Join Free WhatsApp Group</a>
-    <a class="btn" style="background:#218c52;color:white" id="whatsappContact" href="https://wa.me/?text=Namaste%2C%20I%20want%20to%20know%20more%20about%20Maithil%20Kutmaiti." target="_blank">WhatsApp पर संपर्क करें</a>
+ <h2 class="section-title">संपर्क करें</h2>
+ <p class="section-sub">हमरा सँ संपर्क करू</p>
+ <div class="biodata-wrap">
+  <div class="socials">
+   <a href="#" aria-label="Instagram" onclick="alert('Instagram link अभी जोड़ना बाकी है।');return false"><i class="fa-brands fa-instagram"></i></a>
+   <a href="#" aria-label="Facebook" onclick="alert('Facebook link अभी जोड़ना बाकी है।');return false"><i class="fa-brands fa-facebook"></i></a>
+   <a href="#" aria-label="YouTube" onclick="alert('YouTube link अभी जोड़ना बाकी है।');return false"><i class="fa-brands fa-youtube"></i></a>
+   <a href="#" aria-label="WhatsApp" onclick="alert('WhatsApp link अभी जोड़ना बाकी है।');return false"><i class="fa-brands fa-whatsapp"></i></a>
   </div>
+  <form onsubmit="event.preventDefault();alert('Contact Form Backend जुड़ने के बाद संदेश भेजा जा सकेगा।')">
+   <div class="form-grid">
+    <div class="field"><label>नाम</label><input required placeholder="अपन नाम"></div>
+    <div class="field"><label>मोबाइल नंबर</label><input type="tel" placeholder="मोबाइल नंबर"></div>
+    <div class="field full"><label>संदेश</label><textarea rows="4" placeholder="अपन संदेश लिखू"></textarea></div>
+    <button class="search-btn full" type="submit">संदेश भेजें</button>
+   </div>
+  </form>
+ </div>
 </section>
 
 <footer>
-  <h2 style="color:#d7b46a">मैथिल कुटमैती</h2>
-  <p>प्रयास हमर, कुटमैती अहाँक</p>
-  <p>मैथिल समाज के वैवाहिक परिचय मंच</p>
-  <p style="margin-top:12px">
-    <a href="https://www.facebook.com/" target="_blank">Facebook</a>
-    <a href="https://www.instagram.com/" target="_blank">Instagram</a>
-    <a href="https://wa.me/" target="_blank">WhatsApp</a>
-  </p>
-  <p style="font-size:12px;color:#d8c5ca;margin-top:12px">© 2026 Maithil Kutmaiti. All Rights Reserved.</p>
+ <div class="footer-inner">
+  <div><h3>मैथिल कुटमैती</h3><p>प्रयास हमर, कुटमैती अहाँक</p><p>मैथिल समाजक वैवाहिक मंच।</p></div>
+  <div><h3>Quick Links</h3><p><a href="#home">Home</a><br><a href="#search">वर-वधू खोजें</a><br><a href="#biodata">बायोडाटा भेजें</a><br><a href="#membership">Membership</a></p></div>
+  <div><h3>Follow Us</h3>
+   <div class="socials">
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+   </div>
+  </div>
+ </div>
+ <div class="copyright">© 2026 मैथिल कुटमैती। सर्वाधिकार सुरक्षित।</div>
 </footer>
 
 <script>
-function searchProfiles(event){
-  event.preventDefault();
-  const looking=document.getElementById("looking").value;
-  const from=document.getElementById("ageFrom").value;
-  const to=document.getElementById("ageTo").value;
-  const caste=document.getElementById("caste").value;
-  const job=document.getElementById("job").value;
-  const gotra=document.getElementById("gotra").value;
-  const district=document.getElementById("district").value;
-  const message = Namaste, Maithil Kutmaiti par mujhe vivah parichay khojna hai.
-Looking for: ${looking}
-Age: ${from || "Any"} to ${to || "Any"}
-Community: ${caste || "Any"}
-Occupation: ${job || "Any"}
-Gotra: ${gotra || "Not specified"}
-District: ${district || "Any"};
-  document.getElementById("searchResult").innerText="अभी ऑनलाइन बायोडाटा डेटाबेस जोड़ा जाना बाकी है। अपनी खोज WhatsApp पर भेजें।";
-  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
-}
-
-const translations={
-hi:{
-heroTitle:"अपन जीवनसाथी के खोज करू",
-heroText:"मैथिल समाज के वर-वधू के लेल एकटा आत्मीय वैवाहिक परिचय मंच",
-searchBtn:"परिचय खोजें",contactBtn:"संपर्क करें",
-searchTitle:"वैवाहिक परिचय खोजें",lookingLabel:"किसके लिए खोज रहे हैं?",
-ageLabel:"उम्र",casteLabel:"जाति / समुदाय",jobLabel:"पेशा",
-searchSubmit:"परिचय खोजें",servicesTitle:"हमारी सुविधाएँ",
-groomTitle:"वर परिचय",groomText:"योग्य वर के वैवाहिक परिचय की सुविधा।",
-brideTitle:"कन्या परिचय",brideText:"योग्य कन्या के वैवाहिक परिचय की सुविधा।",
-familyTitle:"परिवार से संपर्क",familyText:"परिचय के माध्यम से परिवारों को जोड़ने का प्रयास।",
-processTitle:"कैसे जुड़ें?",contactTitle:"हमसे जुड़ें"
-},
-en:{
-heroTitle:"Find Your Life Partner",heroText:"A matrimonial platform for the Maithil community",
-searchBtn:"Find Profiles",contactBtn:"Contact Us",
-searchTitle:"Search Matrimonial Profiles",lookingLabel:"Looking for?",
-ageLabel:"Age",casteLabel:"Caste / Community",jobLabel:"Occupation",
-searchSubmit:"Search Profiles",servicesTitle:"Our Services",
-groomTitle:"Groom Profiles",groomText:"Explore matrimonial introductions of eligible grooms.",
-brideTitle:"Bride Profiles",brideText:"Explore matrimonial introductions of eligible brides.",
-familyTitle:"Connect Families",familyText:"An effort to bring families together.",
-processTitle:"How to Join?",contactTitle:"Connect With Us"
-},
-mai:{
-heroTitle:"अपन जीवनसाथी ताकू",heroText:"मैथिल समाजक वर-वधूक लेल एकटा आत्मीय वैवाहिक परिचय मंच",
-searchBtn:"परिचय ताकू",contactBtn:"संपर्क करू",
-searchTitle:"वैवाहिक परिचय ताकू",lookingLabel:"कोन परिचय चाही?",
-ageLabel:"उम्र",casteLabel:"जाति / समुदाय",jobLabel:"पेशा",
-searchSubmit:"परिचय ताकू",servicesTitle:"हमर सुविधा",
-groomTitle:"वर परिचय",groomText:"योग्य वरक वैवाहिक परिचय।",
-brideTitle:"कन्या परिचय",brideText:"योग्य कन्याक वैवाहिक परिचय।",
-familyTitle:"परिवारसँ संपर्क",familyText:"परिवार सभ केँ जोड़बाक एकटा प्रयास।",
-
-processTitle:"कोना जुड़ब?",contactTitle:"हमरा सभसँ जुड़ू"
-}
-};
-function changeLanguage() {
-    const lang = document.getElementById("language").value;
-    const words = translations[lang];
-
-    if (!words) {
-        alert("Translation not available!");
-        return;
-    }
-
-    Object.keys(words).forEach(id => {
-        const el = document.getElementById(id);
-
-        if (el) {
-            el.innerText = words[id];
-        }
-    });
-
-    document.documentElement.lang = lang;
-}
+const photoInput=document.getElementById('photo');
+photoInput.addEventListener('change',function(){
+ const file=this.files[0];
+ const preview=document.getElementById('photoPreview');
+ if(file){
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
 });
+function makePDF(){
+ const form=document.getElementById('bioForm');
+ if(!form.reportValidity())return;
+ const name=document.getElementById('name').value;
+ document.title='Maithil-Kutmaiti-Biodata-'+name.replace(/\s+/g,'-');
+ window.print();
+}
+function sendWhatsApp(){
+ const name=document.getElementById('name').value;
+ const gender=document.getElementById('gender').value;
+ if(!name){alert('कृपया नाम भरू।');return;}
+ const message='नमस्कार, मैथिल कुटमैती लेल हमर बायोडाटा तैयार अछि। नाम: '+name+' | परिचय: '+gender+'. कृपया PDF आ फोटो Attach कए भेजू।';
+ window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
 }
 </script>
 </body>
