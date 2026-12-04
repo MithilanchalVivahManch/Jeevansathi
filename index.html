@@ -333,12 +333,25 @@ familyTitle:"परिवारसँ संपर्क",familyText:"परि�
 processTitle:"कोना जुड़ब?",contactTitle:"हमरा सभसँ जुड़ू"
 }
 };
-function changeLanguage(){
-const lang=document.getElementById("language").value;
-const words=translations[lang];
-Object.keys(words).forEach(id=>{
-const el=document.getElementById(id);
-if(el)el.innerText=words[id];
+function changeLanguage() {
+    const lang = document.getElementById("language").value;
+    const words = translations[lang];
+
+    if (!words) {
+        alert("Translation not available!");
+        return;
+    }
+
+    Object.keys(words).forEach(id => {
+        const el = document.getElementById(id);
+
+        if (el) {
+            el.innerText = words[id];
+        }
+    });
+
+    document.documentElement.lang = lang;
+}
 });
 }
 </script>
